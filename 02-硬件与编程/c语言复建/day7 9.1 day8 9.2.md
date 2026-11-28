@@ -528,7 +528,17 @@ STM32中应谨慎使用堆，因为可能出现：
 ```
 void Test(void)
 {
+    // buffer 是局部指针变量，调用期间通常在栈上；指向的 32 字节在堆上。
     uint8_t *buffer = malloc(32u);
+    if (buffer == NULL) {
+        return;
+    }
+
+    // 在这里使用 buffer。
+
+    // 函数结束前必须释放堆上的内存，否则会泄漏。
+    free(buffer);
+    buffer = NULL;
 }
 ```
 

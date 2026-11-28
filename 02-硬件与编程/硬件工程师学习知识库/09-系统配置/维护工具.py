@@ -66,9 +66,7 @@ def wt(p,title,body):
 def table(headers,rs,empty='暂无记录。'):
  def cell(x):
   s=str(x if x is not None else '待评估').replace('\n',' ')
-  parts=re.split(r'(\[\[.*?\]\])',s)
-  for i in range(0,len(parts),2):parts[i]=parts[i].replace('|','\\|')
-  return ''.join(parts)
+  return re.sub(r'(?<!\\)((?:\\\\)*)\|', r'\1\\|', s)
  return ('| '+' | '.join(headers)+' |\n| '+' | '.join(['---']*len(headers))+' |\n'+'\n'.join('| '+' | '.join(cell(x) for x in r)+' |' for r in rs)) if rs else empty
 def wiki(path,label=None):
  return '[['+str(path).removesuffix('.md')+(('|'+label) if label else '')+']]'

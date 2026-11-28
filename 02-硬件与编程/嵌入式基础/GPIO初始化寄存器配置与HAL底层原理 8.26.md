@@ -1,19 +1,11 @@
 ---
-
 tags:
-
-- STM32
-    
-- GPIO
-    
-- HAL库
-    
-- 寄存器
-    
-- C语言  
-    date: 2026-08-26
-    
-
+  - STM32
+  - GPIO
+  - HAL库
+  - 寄存器
+  - C语言
+date: 2026-08-26
 ---
 
 # STM32 GPIO初始化与输出控制
@@ -124,7 +116,7 @@ while (0);
 ```
 
 是为了让多条语句组成的宏能够像一条普通语句一样安全使用。
-# HAL时钟宏的保护代码
+## HAL时钟宏的保护代码
 
 ```
 volatile uint32_t tmpreg;
@@ -149,7 +141,7 @@ tmpreg = RCC->APB2ENR & RCC_APB2ENR_IOPAEN;
 - `(void)tmpreg`：避免“变量未使用”警告。
     
 
-## `do while (0)`
+### `do while (0)`
 
 ```
 do
@@ -168,7 +160,7 @@ while (0);
 - 让宏能够安全地用于`if/else`等位置。
     
 
-## 总结
+### 总结
 
 ```
 tmpreg：确保时钟操作可靠生效
